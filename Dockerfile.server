@@ -1,0 +1,28 @@
+FROM p4-hdfs
+
+WORKDIR /
+COPY lender.proto /
+COPY lender_pb2.py /
+COPY lender_pb2_grpc.py /
+COPY server.py /
+COPY client.py /
+
+RUN apt-get update; apt-get install -y \
+	python3
+	RUN pip3 install --break-system-packages grpcio \
+	grpcio-tools \
+	pandas \
+	protobuf \
+	pyarrow \
+	Requests \
+	pymysql \
+	sqlalchemy \
+	cryptography
+
+RUN export CLASSPATH=$($HADOOP_HOME/bin/hdfs classpath --glob)
+
+EXPOSE 5000
+
+CMD export CLASSPATH=`$HADOOP_HOME/bin/hdfs classpath --glob` && \
+	python3 server.py
+
