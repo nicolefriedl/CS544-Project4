@@ -12,7 +12,7 @@ import lender_pb2
 import lender_pb2_grpc
 import math
 
-DB_URL = "mysql+pymysql://root:abc@mysql/CS544"
+DB_URL = "mysql+pymysql://root:abc@p4-mysql-1/CS544"
 HDFS_PATH = "/hdma-wi-2021.parquet"
 HDFS_WEB_URL = "http://nn:9870/webhdfs/v1"
 HDFS_NAMENODE_HOST = "nn"  
