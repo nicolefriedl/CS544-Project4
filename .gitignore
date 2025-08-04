@@ -7,3 +7,5 @@ venv/
 **/score.json
 **/result.json
 *.gz
+hdma-wi-2021.sql
+
